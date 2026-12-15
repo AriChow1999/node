@@ -1,0 +1,39 @@
+stages:
+  - deploy
+
+deploy_dev:
+  stage: deploy
+  script:
+    - bash ~/dev-deploy.sh
+  environment:
+    name: dev
+    url: https://hkhinfojk.xyz
+  tags:
+    - node
+  only:
+    - dev
+
+deploy_prod:
+  stage: deploy
+  script:
+    - bash ~/prod-deploy.sh
+  environment:
+    name: prod
+    url: https://hkhinfojk.xyz
+  tags:
+    - node
+  only:
+    - prod
+
+deploy_main:
+  stage: deploy
+  script:
+    - bash ~/deploy.sh
+  environment:
+    name: main
+    url: https://hkhinfojk.xyz
+  tags:
+    - node
+  only:
+    - main
+
