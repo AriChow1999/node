@@ -4,7 +4,7 @@ stages:
 deploy_dev:
   stage: deploy
   script:
-    - bash ~/dev-deploy.sh
+    - bash ~/deploy-dev.sh
   environment:
     name: dev
     url: https://hkhinfojk.xyz
@@ -16,7 +16,7 @@ deploy_dev:
 deploy_prod:
   stage: deploy
   script:
-    - bash ~/prod-deploy.sh
+    - bash ~/deploy-prod.sh
   environment:
     name: prod
     url: https://hkhinfojk.xyz
