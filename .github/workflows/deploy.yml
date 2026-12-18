@@ -19,6 +19,8 @@ jobs:
           script: |
             cd /home/ubuntu/node
             git pull origin main
-            npm ci --omit=dev
-            pm2 restart all
+            docker stop node-app || true
+            docker rm node-app || true
+            docker build -t node-app .
+            docker run -d --name node-app -p 8081:3000 --restart unless-stopped node-app
 
